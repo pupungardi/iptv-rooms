@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live TV &amp; EPG (TV &amp; Desktop) — TunerFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="042c46fe934e7d98===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#CAD3FF',
+        'primary-soft': '#DCE1FF',
+        'on-primary-soft': '#001551',
+        'secondary': '#A73A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FD651E',
+        'on-secondary-container': '#571A00',
+        'secondary-soft': '#FFEDE7',
+        'on-secondary-soft': '#370E00',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2E3039',
+        'inverse-on-surface': '#F0F0FB',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex bg-surface">
+    <!-- Persistent Widescreen Navigation & Playlist Sidebar -->
+    <aside class="min-h-screen w-60 shrink-0 bg-surface-container-low border-r border-outline-variant p-lg flex flex-col justify-between gap-xl">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm px-xs">
+          <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[22px]">live_tv</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">TunerFlow</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Widescreen TV</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="#home" class="flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant font-body text-label-lg hover:bg-surface-container hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]">home</span>
+            <span>Home</span>
+          </a>
+          <a href="#live" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-full bg-primary text-on-primary font-body text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">live_tv</span>
+            <span>Live TV</span>
+          </a>
+          <a href="#player" class="flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant font-body text-label-lg hover:bg-surface-container hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]">smart_display</span>
+            <span>Player</span>
+          </a>
+          <a href="#playlists" class="flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant font-body text-label-lg hover:bg-surface-container hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]">playlist_play</span>
+            <span>Playlists</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+          <span class="px-sm font-body text-label-sm text-on-surface-variant">M3U SOURCES</span>
+          <button type="button" class="flex items-center justify-between px-md py-sm rounded-md bg-surface-container-lowest border border-primary text-on-surface font-body text-label-lg">
+            <span>My Home M3U</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">48</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container font-body text-label-lg">
+            <span>Sports Pack</span>
+            <span class="font-mono text-mono-sm tabular-nums">16</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container font-body text-label-lg">
+            <span>News &amp; Docs</span>
+            <span class="font-mono text-mono-sm tabular-nums">22</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;m3u-modal-desktop&#39;).classList.remove(&#39;hidden&#39;)" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-lg">Upload M3U</span>
+      </button>
+    </aside>
+
+    <!-- Main Widescreen Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Utility Bar -->
+      <header class="sticky top-0 z-10 bg-surface border-b border-outline-variant px-xl py-md flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <h1 class="font-headline text-headline-md text-on-surface">Live TV &amp; EPG Guide</h1>
+          <div class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+            <span class="material-symbols-outlined text-[14px]">check_circle</span>
+            <span>My Home M3U Synced</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">20:15 WIB · 3-Hour Guide</span>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search channels" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-xl py-lg flex flex-col gap-lg">
+        <!-- Widescreen Live Channel Preview Strip -->
+        <section aria-label="Active channel preview" class="grid grid-cols-12 gap-lg">
+          <article class="col-span-8 grid grid-cols-12 rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+            <div class="col-span-6 relative bg-inverse-surface min-h-[220px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAtIS07cMTjazphhG-bPbQA7SOcajEMCHKvIl0YU_Dj_Qv-NZUwgkLD1ySQ88TBVOTMae5A9znXai68BFOIMoDSZnekdQKXEf-kBbp3b1dTReAnw7S1H_Dyg8OnGLbFFPA6rPW6NeMOVD_-gTWjIHyYUeKOjnA8aLV4p-E9NDO9fSJ3doE2fYc0y6iakoIK96PmHNyaSKS9NMWcNc7FWLAz-jGBEnzxM_qBuJn7t1AF_HUT-bwV9k-vpk8whw" alt="Premier League broadcast on beIN Sports 1 HD" class="w-full h-full object-cover" data-stitch-original-src="122823e771f2f140===../../images/live_football_match.jpg">
+              <span class="absolute top-md left-md inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary text-on-secondary font-body text-label-sm">
+                <span class="material-symbols-outlined text-[14px]">sensors</span>
+                <span>ON NOW</span>
+              </span>
+            </div>
+            <div class="col-span-6 p-lg flex flex-col justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">CH 101 · beIN Sports 1 HD</span>
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm">1080p</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-on-surface text-balance">Arsenal vs. Liverpool</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Live Premier League coverage with real-time match telemetry and commentary.</p>
+              </div>
+              <div class="flex items-center justify-between gap-md">
+                <div class="flex-1 flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">19:30 – 21:30 · 68%</span>
+                  <div class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-secondary-container w-[68%] rounded-full"></div>
+                  </div>
+                </div>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center justify-center gap-sm px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container">
+                  <span data-design-text-token="label-lg">Watch Live</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Up Next Quick Card -->
+          <div class="col-span-4 grid grid-rows-2 gap-md">
+            <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAziv-Wjr7GXlUfcJ7Kf5Rkv_OZjtHc7dQT-XVKMmbSli_6CV86YsZGylJ2itbeDAepJZH4Zh8CXe69SYxhGfRGmDXb3L_yP7xvUXgtkgKZrMQXC1CdQNTXOBKRQxr16JT6VlQsThZxwMJwnKfJlbBC4MIiV5QjK2g9pZ3N7zJd6Bq6LSCLdXmCFvDn5TEuQyddmX7S7Nqb1TrNulOVDB-CdvX4UkhvNbjtJokgmwAE973ezXdDYvvnlA" alt="CNN International studio" class="w-24 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="529adb0b71b4efee===../../images/live_news_studio.jpg">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CH 104 · LIVE</span>
+                <h3 class="font-body text-title-md text-on-surface">CNN International</h3>
+                <span class="font-body text-body-md text-on-surface-variant">Global Newsroom Live</span>
+              </div>
+            </article>
+            <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center gap-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlLDhML1rGMMRFde853biqPssBtbaGlGHbsgmgQFAJ1Ge73lQFVja5DKQG2uU4gSWVsjdWripPVdUpMjyblPB2etUcTcpI1Ch3uLnZpNKFmn_YqtoI7NTbaEV0ueNbPgweVIcF9hUGXljeQCSOJujvULFZN8ehsfDtt0QxMleF5dntuivbCsD64HISaJN6iSA7D4ivAm_u5bv636o1jBB3jORX7dUGh-NzqIiyq_YMOIqHwStU3Ih0wg" alt="National Geographic documentary" class="w-24 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="7cd630ad4e46bfbf===../../images/live_nature_doc.jpg">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CH 202 · 4K UHD</span>
+                <h3 class="font-body text-title-md text-on-surface">National Geographic</h3>
+                <span class="font-body text-body-md text-on-surface-variant">Volcanic Islands</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Category Filter Bar -->
+        <section aria-label="Channel categories" class="flex items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <!-- COMPONENT: chip-filter-selected -->
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary text-on-primary font-body text-label-lg">
+              <span data-design-text-token="label-lg">All Channels</span>
+            </button>
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-body text-label-lg hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Sports</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-body text-label-lg hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">News</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-body text-label-lg hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Documentary</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-body text-label-lg hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Cinema</span>
+            </button>
+          </div>
+          <span class="font-body text-label-sm text-on-surface-variant">Use arrow keys or D-pad to scrub guide</span>
+        </section>
+
+        <!-- 3-Hour Widescreen EPG Matrix -->
+        <section aria-label="3-hour EPG timeline" class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+          <div class="grid grid-cols-12 bg-surface-container-low border-b border-outline-variant px-md py-sm">
+            <div class="col-span-3 font-body text-label-sm text-on-surface-variant">CHANNEL</div>
+            <div class="col-span-3 font-mono text-mono-sm text-secondary tabular-nums">19:30 · ON NOW</div>
+            <div class="col-span-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">20:30 · UP NEXT</div>
+            <div class="col-span-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">21:30 · LATER</div>
+          </div>
+
+          <!-- Row 1: CH 101 (Focused for TV/Desktop) -->
+          <div class="grid grid-cols-12 items-stretch border-b border-outline-variant">
+            <div class="col-span-3 p-md flex items-center gap-sm border-r border-outline-variant bg-surface-container-low">
+              <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">B1</div>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-primary tabular-nums">CH 101 · 1080p</span>
+                <span class="font-body text-title-md text-on-surface">beIN Sports 1 HD</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm border-r border-outline-variant">
+              <div class="h-full p-md rounded-md bg-primary-soft border-2 border-primary flex flex-col justify-between gap-xs">
+                <span class="font-body text-title-md text-on-primary-soft">Arsenal vs. Liverpool</span>
+                <span class="font-mono text-mono-sm text-on-primary-soft tabular-nums">19:30 – 21:30</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm border-r border-outline-variant">
+              <div class="h-full p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-body-md text-on-surface">Post-Game Analysis</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">21:30 – 22:30</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm">
+              <div class="h-full p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-body-md text-on-surface">UCL Highlights</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">22:30 – 23:30</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: CH 104 -->
+          <div class="grid grid-cols-12 items-stretch border-b border-outline-variant">
+            <div class="col-span-3 p-md flex items-center gap-sm border-r border-outline-variant">
+              <div class="w-10 h-10 rounded-md bg-surface-container text-on-surface flex items-center justify-center font-headline text-label-lg shrink-0">CNN</div>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CH 104 · HD</span>
+                <span class="font-body text-title-md text-on-surface">CNN International</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm border-r border-outline-variant">
+              <div class="h-full p-md rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-title-md text-on-surface">Global Newsroom Live</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">19:00 – 20:30</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm border-r border-outline-variant">
+              <div class="h-full p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-body-md text-on-surface">Markets &amp; Tech Tonight</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20:30 – 21:30</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm">
+              <div class="h-full p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-body-md text-on-surface">World Sport Report</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">21:30 – 22:30</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: CH 202 -->
+          <div class="grid grid-cols-12 items-stretch border-b border-outline-variant">
+            <div class="col-span-3 p-md flex items-center gap-sm border-r border-outline-variant">
+              <div class="w-10 h-10 rounded-md bg-secondary-soft text-on-secondary-soft flex items-center justify-center font-headline text-label-lg shrink-0">NAT</div>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CH 202 · 4K UHD</span>
+                <span class="font-body text-title-md text-on-surface">National Geographic</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm border-r border-outline-variant">
+              <div class="h-full p-md rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-title-md text-on-surface">Volcanic Islands</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">19:00 – 20:00</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm border-r border-outline-variant">
+              <div class="h-full p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-body-md text-on-surface">Deep Ocean Explorers</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20:00 – 21:00</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm">
+              <div class="h-full p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-body-md text-on-surface">Mega Structures</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">21:00 – 22:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4: CH 210 -->
+          <div class="grid grid-cols-12 items-stretch">
+            <div class="col-span-3 p-md flex items-center gap-sm border-r border-outline-variant">
+              <div class="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center font-headline text-label-lg shrink-0">KTV</div>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CH 210 · HD</span>
+                <span class="font-body text-title-md text-on-surface">Kompas TV</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm border-r border-outline-variant">
+              <div class="h-full p-md rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-title-md text-on-surface">Berita Utama Malam</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">19:30 – 20:30</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm border-r border-outline-variant">
+              <div class="h-full p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-body-md text-on-surface">Dialog Ekonomi</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20:30 – 21:30</span>
+              </div>
+            </div>
+            <div class="col-span-3 p-sm">
+              <div class="h-full p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-xs">
+                <span class="font-body text-body-md text-on-surface">Jejak Nusantara</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">21:30 – 22:30</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Upload M3U Modal -->
+    <div id="m3u-modal-desktop" class="hidden fixed inset-0 z-30 bg-scrim/50 flex items-center justify-center p-lg">
+      <div class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-on-surface">Upload M3U Playlist</h2>
+          <button type="button" onclick="document.getElementById(&#39;m3u-modal-desktop&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-container text-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">Import a local .m3u or .m3u8 file from your computer or USB drive to populate Live TV &amp; EPG channels.</p>
+        <label class="flex flex-col items-center justify-center gap-sm p-xl rounded-lg border border-dashed border-primary bg-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-[32px] text-primary">upload_file</span>
+          <span class="font-body text-label-lg text-primary">Browse .m3u / .m3u8 file</span>
+          <input type="file" accept=".m3u,.m3u8" class="hidden">
+        </label>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playlists &amp; M3U Setup (TV &amp; Desktop) — TunerFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="042c46fe934e7d98===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#CAD3FF',
+        'primary-soft': '#DCE1FF',
+        'on-primary-soft': '#001551',
+        'secondary': '#A73A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FD651E',
+        'on-secondary-container': '#571A00',
+        'secondary-soft': '#FFEDE7',
+        'on-secondary-soft': '#370E00',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2E3039',
+        'inverse-on-surface': '#F0F0FB',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex bg-surface">
+    <!-- Persistent Widescreen Navigation & Playlist Sidebar (Shell Parity) -->
+    <aside class="min-h-screen w-60 shrink-0 bg-surface-container-low border-r border-outline-variant p-lg flex flex-col justify-between gap-xl">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm px-xs">
+          <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[22px]">live_tv</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">TunerFlow</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Widescreen TV</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="#home" class="flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant font-body text-label-lg hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">home</span>
+            <span>Home</span>
+          </a>
+          <a href="#live" class="flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant font-body text-label-lg hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">live_tv</span>
+            <span>Live TV</span>
+          </a>
+          <a href="#player" class="flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant font-body text-label-lg hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">smart_display</span>
+            <span>Player</span>
+          </a>
+          <a href="#playlists" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-full bg-primary text-on-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">playlist_play</span>
+            <span>Playlists</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+          <span class="px-sm font-body text-label-sm text-on-surface-variant">M3U SOURCES</span>
+          <button type="button" class="flex items-center justify-between px-md py-sm rounded-md bg-surface-container-lowest border border-primary text-on-surface font-body text-label-lg">
+            <span>My Home M3U</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">48</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container font-body text-label-lg">
+            <span>Sports Pack</span>
+            <span class="font-mono text-mono-sm tabular-nums">16</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:bg-surface-container font-body text-label-lg">
+            <span>News &amp; Docs</span>
+            <span class="font-mono text-mono-sm tabular-nums">22</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-lg">Upload M3U</span>
+      </button>
+    </aside>
+
+    <!-- Main Widescreen Playlists & Setup -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-10 bg-surface border-b border-outline-variant px-xl py-md flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <h1 class="font-headline text-headline-md text-on-surface">Playlists &amp; M3U Setup</h1>
+          <div class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+            <span class="material-symbols-outlined text-[14px]">check_circle</span>
+            <span>3 Sources Loaded · 86 Channels</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">XMLTV EPG Auto-Sync Enabled</span>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search playlists" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-xl py-lg grid grid-cols-12 gap-lg items-start">
+        <!-- Left: Upload / Connect Form (7 cols) -->
+        <section aria-label="Add playlist source" class="col-span-7 rounded-lg bg-surface-container-lowest border border-outline-variant p-lg flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <h2 class="font-headline text-headline-sm text-on-surface shrink-0">Add Source</h2>
+            <div role="tablist" aria-label="Import method" class="inline-flex items-center gap-xs p-xs rounded-full bg-surface-container shrink-0">
+              <button role="tab" aria-selected="true" class="shrink-0 px-md py-xs rounded-full bg-surface-container-lowest text-primary font-body text-label-sm border border-outline-variant">.M3U File</button>
+              <button role="tab" aria-selected="false" class="shrink-0 px-md py-xs rounded-full text-on-surface-variant font-body text-label-sm">M3U URL</button>
+              <button role="tab" aria-selected="false" class="shrink-0 px-md py-xs rounded-full text-on-surface-variant font-body text-label-sm">Xtream Codes</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col items-center justify-center gap-sm p-xl rounded-lg border border-dashed border-primary bg-surface-container-low cursor-pointer">
+            <span class="material-symbols-outlined text-[36px] text-primary">upload_file</span>
+            <span class="font-body text-title-md text-primary">Drop .m3u or .m3u8 file here, or browse from PC / USB</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Supports EXTINF channel logos, group-title categories, and XMLTV EPG URLs</span>
+            <input type="file" accept=".m3u,.m3u8" class="hidden">
+          </label>
+
+          <div class="grid grid-cols-12 gap-md">
+            <div class="col-span-6 flex flex-col gap-xs">
+              <label for="desk-pl-name" class="font-body text-label-sm text-on-surface-variant">Playlist Name</label>
+              <input id="desk-pl-name" type="text" placeholder="e.g. Living Room Channels" class="w-full rounded-md border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface">
+            </div>
+            <div class="col-span-6 flex flex-col gap-xs">
+              <label for="desk-epg-url" class="font-body text-label-sm text-on-surface-variant">Optional XMLTV EPG URL</label>
+              <input id="desk-epg-url" type="url" placeholder="https://epg.example/guide.xml" class="w-full rounded-md border border-outline-variant bg-surface px-md py-sm font-mono text-mono-md text-on-surface">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-md">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center justify-center gap-sm px-lg py-sm rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Test Stream</span>
+            </button>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center justify-center gap-sm px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container">
+              <span data-design-text-token="label-lg">Import Playlist</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right: Loaded Playlists (5 cols) -->
+        <section aria-label="Saved playlists" class="col-span-5 flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Saved Playlists</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3 sources</span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <article class="rounded-lg bg-primary-soft border-2 border-primary p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-primary-soft">My Home M3U</span>
+                  <span class="font-mono text-mono-sm text-on-primary-soft tabular-nums">home_channels.m3u · 48 CH</span>
+                </div>
+                <span class="shrink-0 px-sm py-xs rounded-full bg-primary text-on-primary font-body text-label-sm">ACTIVE</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-md text-on-primary-soft">EPG synced 5m ago</span>
+                <button type="button" aria-label="Refresh My Home M3U" class="w-8 h-8 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]">refresh</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center justify-between gap-md">
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-md text-on-surface">Sports Pack</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">sports_hd.m3u · 16 CH</span>
+              </div>
+              <button type="button" class="shrink-0 px-md py-xs rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-body text-label-lg hover:border-primary">Activate</button>
+            </article>
+
+            <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center justify-between gap-md">
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-title-md text-on-surface">News &amp; Docs</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">M3U URL · 22 CH</span>
+              </div>
+              <button type="button" class="shrink-0 px-md py-xs rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-body text-label-lg hover:border-primary">Activate</button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

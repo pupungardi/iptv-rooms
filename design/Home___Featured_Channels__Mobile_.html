@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home &amp; Featured Channels (Mobile) — TunerFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="042c46fe934e7d98===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#CAD3FF',
+        'primary-soft': '#DCE1FF',
+        'on-primary-soft': '#001551',
+        'secondary': '#A73A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FD651E',
+        'on-secondary-container': '#571A00',
+        'secondary-soft': '#FFEDE7',
+        'on-secondary-soft': '#370E00',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2E3039',
+        'inverse-on-surface': '#F0F0FB',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col bg-surface pb-2xl">
+    <!-- Top App Bar (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <div class="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined text-[20px]">live_tv</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-on-surface leading-none">TunerFlow</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">My Home M3U · 48 CH</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-xs">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-xs px-md py-xs rounded-full bg-primary text-on-primary font-body text-label-sm hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-sm">Upload M3U</span>
+        </button>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search channels" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]">search</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-md py-md">
+      <!-- Featured Broadcast Hero -->
+      <section aria-label="Featured live broadcast" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface">Featured Live</h1>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20:15 WIB</span>
+        </div>
+
+        <article class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+          <div class="relative aspect-video w-full bg-inverse-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAtIS07cMTjazphhG-bPbQA7SOcajEMCHKvIl0YU_Dj_Qv-NZUwgkLD1ySQ88TBVOTMae5A9znXai68BFOIMoDSZnekdQKXEf-kBbp3b1dTReAnw7S1H_Dyg8OnGLbFFPA6rPW6NeMOVD_-gTWjIHyYUeKOjnA8aLV4p-E9NDO9fSJ3doE2fYc0y6iakoIK96PmHNyaSKS9NMWcNc7FWLAz-jGBEnzxM_qBuJn7t1AF_HUT-bwV9k-vpk8whw" alt="Premier League broadcast on beIN Sports 1 HD" class="w-full h-full object-cover" data-stitch-original-src="122823e771f2f140===../../images/live_football_match.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-scrim/85 via-scrim/25 to-transparent flex flex-col justify-between p-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary text-on-secondary font-body text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]">sensors</span>
+                  <span>ON NOW</span>
+                </span>
+                <span class="px-sm py-xs rounded-full bg-scrim/75 text-on-primary font-mono text-mono-sm tabular-nums">1080p HD</span>
+              </div>
+              <div class="flex items-end justify-between gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm text-primary-soft tabular-nums">CH 101 · beIN Sports 1 HD</span>
+                  <h2 class="font-headline text-headline-sm text-on-primary text-balance">Arsenal vs. Liverpool</h2>
+                </div>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center justify-center px-md py-xs rounded-full bg-primary text-on-primary font-body text-label-sm hover:bg-primary-container">
+                  <span data-design-text-token="label-sm">Watch Live</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="h-1 w-full bg-surface-container">
+            <div class="h-full bg-secondary-container w-[68%]"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Continue Watching -->
+      <section aria-label="Recent channels" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-on-surface">Recent Channels</h2>
+          <a href="#live" class="font-body text-label-sm text-primary">Full EPG</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <article class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-inverse-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAziv-Wjr7GXlUfcJ7Kf5Rkv_OZjtHc7dQT-XVKMmbSli_6CV86YsZGylJ2itbeDAepJZH4Zh8CXe69SYxhGfRGmDXb3L_yP7xvUXgtkgKZrMQXC1CdQNTXOBKRQxr16JT6VlQsThZxwMJwnKfJlbBC4MIiV5QjK2g9pZ3N7zJd6Bq6LSCLdXmCFvDn5TEuQyddmX7S7Nqb1TrNulOVDB-CdvX4UkhvNbjtJokgmwAE973ezXdDYvvnlA" alt="CNN International" class="w-full h-full object-cover" data-stitch-original-src="529adb0b71b4efee===../../images/live_news_studio.jpg">
+              <span class="absolute top-xs left-xs px-sm py-xs rounded-full bg-scrim/75 text-on-primary font-mono text-mono-sm tabular-nums">CH 104</span>
+            </div>
+            <div class="p-sm flex flex-col gap-xs">
+              <h3 class="font-body text-title-md text-on-surface">CNN International</h3>
+              <span class="font-body text-body-md text-on-surface-variant">Global Newsroom</span>
+              <div class="h-1 w-full rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-primary w-[82%]"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-inverse-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlLDhML1rGMMRFde853biqPssBtbaGlGHbsgmgQFAJ1Ge73lQFVja5DKQG2uU4gSWVsjdWripPVdUpMjyblPB2etUcTcpI1Ch3uLnZpNKFmn_YqtoI7NTbaEV0ueNbPgweVIcF9hUGXljeQCSOJujvULFZN8ehsfDtt0QxMleF5dntuivbCsD64HISaJN6iSA7D4ivAm_u5bv636o1jBB3jORX7dUGh-NzqIiyq_YMOIqHwStU3Ih0wg" alt="National Geographic" class="w-full h-full object-cover" data-stitch-original-src="7cd630ad4e46bfbf===../../images/live_nature_doc.jpg">
+              <span class="absolute top-xs left-xs px-sm py-xs rounded-full bg-scrim/75 text-on-primary font-mono text-mono-sm tabular-nums">CH 202</span>
+            </div>
+            <div class="p-sm flex flex-col gap-xs">
+              <h3 class="font-body text-title-md text-on-surface">Nat Geo 4K</h3>
+              <span class="font-body text-body-md text-on-surface-variant">Volcanic Islands</span>
+              <div class="h-1 w-full rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-primary w-[90%]"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Favorite Channels -->
+      <section aria-label="Favorite channels" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-on-surface">Favorites</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 pinned</span>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <div role="button" tabindex="0" class="flex items-center justify-between gap-sm p-md rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary cursor-pointer">
+            <div class="flex items-center gap-sm">
+              <div class="w-10 h-10 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center font-headline text-label-lg shrink-0">KTV</div>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CH 210 · HD</span>
+                <span class="font-body text-title-md text-on-surface">Kompas TV</span>
+                <span class="font-body text-body-md text-on-surface-variant">Berita Utama Malam · 19:30 – 20:30</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-primary shrink-0">play_circle</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shell Parity) -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline-variant px-md py-sm grid grid-cols-4 gap-xs">
+      <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span class="font-body text-label-sm">Home</span>
+      </a>
+      <a href="#live" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]">live_tv</span>
+        <span class="font-body text-label-sm">Live TV</span>
+      </a>
+      <a href="#player" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]">smart_display</span>
+        <span class="font-body text-label-sm">Player</span>
+      </a>
+      <a href="#playlists" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]">playlist_play</span>
+        <span class="font-body text-label-sm">Playlists</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

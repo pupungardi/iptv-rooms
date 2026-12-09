@@ -1,0 +1,6 @@
+{
+  "name": "TunerFlow",
+  "description": "Responsive Live TV, 3-hour EPG guide, M3U playlist setup, and HLS video player for mobile, tablet, and widescreen TV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
